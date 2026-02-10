@@ -1,4 +1,4 @@
-# Projeto Conta Bancária - TypeScript & POO
+# Projeto PetShop Store - TypeScript & POO
 
 ## Simulador Educacional de Sistema E-Commerce | Portfólio Profissional
 
