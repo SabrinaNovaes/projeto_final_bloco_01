@@ -36,8 +36,12 @@ export class Brinquedo extends Produto {
 
             case 3: 
                 tipo = "Brinquedos Inteligentes";
+            break;
+            
+            default:
+                tipo = "Tipo desconhecido";
         }
         super.visualizar();
-        console.log(`Brinquedo: ${this._tipo}`);
+        console.log(`Brinquedo: ${tipo}`);
     }
 }

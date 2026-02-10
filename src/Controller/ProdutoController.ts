@@ -74,7 +74,7 @@ export class ProdutoController implements ProdutoRepository {
         const buscarConta = this.buscarProduto(id);
 
         if (!buscarConta) {
-            console.log(colors.fg.red, `\nConta ${id} não foi encontrada!`, colors.reset);
+            console.log(colors.fg.red, `\nProduto ${id} não foi encontrada!`, colors.reset);
             return;
         }
 
@@ -83,7 +83,7 @@ export class ProdutoController implements ProdutoRepository {
 
         if ((confirmar === 0) && (buscarConta !== null)) {
             this.listaProdutos.splice(this.listaProdutos.indexOf(buscarConta), 1);
-            console.log(colors.fg.green, `\nA Conta ${id} foi Deletada com Sucesso!`, colors.reset);
+            console.log(colors.fg.green, `\nProduto ${id} foi Deletada com Sucesso!`, colors.reset);
         }
 
         if (confirmar === -1)

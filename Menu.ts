@@ -1,16 +1,15 @@
 import { ProdutoController } from "./src/Controller/ProdutoController";
 import { Brinquedo } from "./src/Model/Brinquedo";
 import { Medicamento } from "./src/Model/Medicamento";
-import { Produto } from "./src/Model/Produto";
 import { Racao } from "./src/Model/Racao";
 import { colors } from "./src/Util/Colors";
 import { Input } from "./src/Util/Input";
 
 const produtos = new ProdutoController();
 
-criarProdutosTeste();
-
 const categoria = ["Medicamento", "Ração", "Brinquedo"];
+
+criarProdutosTeste();
 
 export function main() {
 
@@ -281,7 +280,7 @@ function atualizarProduto(): void {
 
 // Case 5 : Deletar Produto
 function deletarProduto() {
-    console.log(colors.fg.cyan, "\nDeletar Produto", colors.reset);
+    console.log(colors.fg.magentastrong, "\nDeletar Produto", colors.reset);
 
     console.log("Digite o ID do produto: ");
     const id = Input.questionInt("");
