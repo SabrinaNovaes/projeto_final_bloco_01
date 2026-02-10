@@ -1,11 +1,43 @@
+import { Brinquedo } from "./src/Model/Brinquedo";
+import { Medicamento } from "./src/Model/Medicamento";
+import { Racao } from "./src/Model/Racao";
 import { colors } from "./src/Util/Colors";
 import { Input } from "./src/Util/Input";
+
+
+const produtoM = new Medicamento(
+    1,
+    'Vitamina',
+    12.99,
+    'gato',
+    1,
+    false
+);
+
+const produtoB = new Brinquedo (
+    1, 
+    'bolinha',
+    5.00,
+    'Cão',
+    3,
+    1,
+)
+
+const produtoR = new Racao (
+    1, 
+    'racao',
+    99.00,
+    'cao',
+    2,
+    15,
+    'Golgen'
+)
 
 export function main() {
 
     let opcao: number;
 
-    while(true) {
+    while (true) {
         console.log(colors.fg.magentastrong, ' ***********************************************************  ');
         console.log('  |                         PetShop Store                   |  ');
         console.log('  ***********************************************************  ');
@@ -26,7 +58,7 @@ export function main() {
             console.log('           PetShop Store - Agradecemos a Preferência!          ');
             console.log('                          Volte Sempre                        ');
             console.log('  *********************************************************** ', colors.reset);
-            
+
             sobre();
             process.exit();
         }
@@ -36,33 +68,37 @@ export function main() {
                 console.log(colors.fg.magenta, '\nCadastrar Produtos\n', colors.reset);
 
                 keyPress();
-            break;
+                break;
 
-            case 2: 
+            case 2:
                 console.log(colors.fg.magenta, '\nListar Produtos\n', colors.reset);
 
-                keyPress();
-            break;
+                produtoR.visualizar();
+                produtoM.visualizar();
+                produtoB.visualizar();
 
-            case 3: 
+                keyPress();
+                break;
+
+            case 3:
                 console.log(colors.fg.magenta, '\nBuscar Produtos\n', colors.reset);
                 keyPress();
-            break;
+                break;
 
-            case 4: 
+            case 4:
                 console.log(colors.fg.magenta, '\nAtualizar Produtos\n', colors.reset);
 
                 keyPress();
-            break;
+                break;
 
             case 5:
                 console.log(colors.fg.magenta, '\nDeletar Produtos\n', colors.reset);
 
                 keyPress();
-            break;
+                break;
 
-            default: 
-            console.log(colors.fg.red, '\nOpção inválida!\n', colors.reset);
+            default:
+                console.log(colors.fg.red, '\nOpção inválida!\n', colors.reset);
         }1
     }
 }
@@ -78,7 +114,7 @@ function sobre(): void {
     console.log('   |            Projeto Desenvolvido por:            |  ');
     console.log('   |  Sabrina Novaes - sabrinanovaes_96@hotmail.com  |  ');
     console.log('   |           github.com/SabrinaNovaes              |  ');
-    console.log('   ***************************************************\n',colors.reset);
+    console.log('   ***************************************************\n', colors.reset);
 }
 
 main();
