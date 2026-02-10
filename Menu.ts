@@ -1,13 +1,18 @@
 import { ProdutoController } from "./src/Controller/ProdutoController";
 import { Brinquedo } from "./src/Model/Brinquedo";
+import { Carrinho } from "./src/Model/Carrinho";
 import { Medicamento } from "./src/Model/Medicamento";
 import { Racao } from "./src/Model/Racao";
 import { colors } from "./src/Util/Colors";
 import { Input } from "./src/Util/Input";
+import { formatarMoeda } from "./src/Util/Currency";
 
 const produtos = new ProdutoController();
 
 const categoria = ["Medicamento", "Ração", "Brinquedo"];
+
+const carrinho = new Carrinho();
+
 
 criarProdutosTeste();
 
@@ -23,8 +28,9 @@ export function main() {
         console.log('  |---------------------------------------------------------|  ');
         console.log('  | 1 - Cadastrar Produtos      | 2 - Lista de Produtos     |  ');
         console.log('  | 3 - Buscar Produtos         | 4 - Atualizar Produtos    |  ');
-        console.log('  | 5 - Deletar   Produtos      |                           |  ');
-        console.log('  | 0 - Sair                    |                           |  ');
+        console.log('  | 5 - Deletar Produtos        | 6 - Adicionar ao Carrinho |  ');
+        console.log('  | 7 - Visualizar Carrinho     | 8 - Remover do Carrinho   |  ');
+        console.log('  | 9 - Finalizar Compra        | 0 - Sair                  |  ');
         console.log('  *********************************************************** ', colors.reset);
 
         console.log(colors.fg.whitestrong, '\nEntre com a opção desejada: ');
@@ -69,6 +75,28 @@ export function main() {
             case 5:
                 console.log(colors.fg.magenta, '\nDeletar Produtos\n', colors.reset);
                 deletarProduto();
+                keyPress();
+                break;
+
+            case 6: 
+                console.log(colors.fg.magenta, '\nAdicionar Item no Carinho\n', colors.reset);
+                adicionarAoCarrinho();
+                keyPress();
+                break;
+
+            case 7: 
+                console.log(colors.fg.magenta, '\nVisualizar Carrinho\n', colors.reset);
+                visualizarCarrinho();
+                keyPress();
+                break;
+            case 8: 
+                console.log(colors.fg.magenta, '\nRemover Item do Carrinho\n', colors.reset);
+                removerDoCarrinho();
+                keyPress();
+                break;
+            case 9:
+                console.log(colors.fg.magenta, '\nFinalizar Compra\n', colors.reset);
+                finalizarCompra();
                 keyPress();
                 break;
 
@@ -200,13 +228,13 @@ function buscarProduto(): void {
 function atualizarProduto(): void {
     console.log(colors.fg.magentastrong, "\nAtualizar Produto", colors.reset);
 
-    console.log('Digite o ID do produto: ');
+    console.log('Digite o Id do produto: ');
     const id = Input.questionInt('');
 
     const produto = produtos.buscarProduto(id);
 
     if (!produto) {
-        console.log(colors.fg.red, `Produto ID ${id} não encontrado!`, colors.reset);
+        console.log(colors.fg.red, `Produto ${id} não encontrado!`, colors.reset);
         return;
     }
 
@@ -282,11 +310,49 @@ function atualizarProduto(): void {
 function deletarProduto() {
     console.log(colors.fg.magentastrong, "\nDeletar Produto", colors.reset);
 
-    console.log("Digite o ID do produto: ");
+    console.log("Digite o Id do produto: ");
     const id = Input.questionInt("");
 
     produtos.deletarProduto(id);
 }
+
+// Extras
+
+function adicionarAoCarrinho(): void {
+    console.log('\nDigite o Id do produto: ');
+    const id = Input.questionInt('');
+
+    const produto = produtos.buscarProduto(id);
+
+    if (!produto) {
+        console.log(colors.fg.red, `Produto ${id} não encontrado!`, colors.reset);
+        return;
+    }
+
+    carrinho.adicionar(produto);
+}
+
+function visualizarCarrinho(): void {
+    carrinho.listar();
+    console.log(
+        colors.fg.green,
+        `\nTotal: ${formatarMoeda(carrinho.total())}`,
+        colors.reset
+    );
+}
+
+function removerDoCarrinho(): void {
+    console.log('\nDigite o Id do produto para remover: ');
+    const id = Input.questionInt('');
+
+    carrinho.remover(id);
+}
+
+function finalizarCompra(): void {
+    carrinho.finalizar();
+}
+
+
 
 
 function keyPress(): void {
@@ -314,8 +380,6 @@ function criarProdutosTeste(): void {
     produtos.cadastrarProduto(new Brinquedo(produtos.gerarId(), 'Bola de tenis', 15.00, 'cães', 3, 1));
     produtos.cadastrarProduto(new Brinquedo(produtos.gerarId(), 'Mordedor de silicone', 30.50, 'Cães', 3, 2));
 
-
 }
-
 
 main();

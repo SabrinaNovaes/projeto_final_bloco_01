@@ -16,7 +16,7 @@ export class ProdutoController implements ProdutoRepository {
         else
             console.log(
                 colors.fg.red,
-                `\nProduto id ${id} não encontrado!`,
+                `\nProduto ${id} não encontrado!`,
                 colors.reset,
             );
     }
@@ -47,28 +47,33 @@ export class ProdutoController implements ProdutoRepository {
         console.log(colors.fg.green, `\nProduto ${produto.nome} cadastrado com sucesso!`, colors.reset,);
     }
 
-    atualizarProduto(id: number | string, produto: Produto): void {
-        let produtoEncontrado: Produto | null;
+    atualizarProduto(id: number, produto: Produto): void {
 
-        if (typeof id === "number") {
-            produtoEncontrado = this.buscarProduto(id);
-        } else {
-            const nomeFormatado = this.formatarNome(id);
-            produtoEncontrado = this.buscarNome(nomeFormatado);
-        }
+        const produtoEncontrado = this.buscarProduto(id);
 
         if (produtoEncontrado !== null) {
-            produto.id = produtoEncontrado.id; // mantém o id
-            produto.nome = this.formatarNome(produto.nome);
 
-            this.listaProdutos[this.listaProdutos.indexOf(produtoEncontrado)] = produto;
+            produto.id = produtoEncontrado.id;
 
-            console.log(colors.fg.green, `\nProduto ${produto.nome} atualizado com sucesso!`, colors.reset);
+            this.listaProdutos[
+                this.listaProdutos.indexOf(produtoEncontrado)
+            ] = produto;
+
+            console.log(
+                colors.fg.green,
+                `\nProduto ${produto.nome} atualizado com sucesso!`,
+                colors.reset
+            );
             return;
         }
 
-        console.log(colors.fg.red, `\nProduto não encontrado!`, colors.reset);
+        console.log(
+            colors.fg.red,
+            `\nProduto ${produto.nome} não encontrado!`,
+            colors.reset
+        );
     }
+
 
     deletarProduto(id: number): void {
         const buscarConta = this.buscarProduto(id);
