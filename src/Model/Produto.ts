@@ -9,7 +9,6 @@ export abstract class Produto {
     private _animal: string;
     private _categoria: number;
 
-
 	constructor(id: number, nome: string, preco: number, animal: string, categoria: number) {
 		this._id = id;
 		this._nome = nome;
@@ -74,6 +73,7 @@ export abstract class Produto {
             case 3:
                 categoria = "Brinquedo";
             break; 
+			
             default: 
                 categoria = "Tipo inválido";
         }
@@ -82,6 +82,7 @@ export abstract class Produto {
             '\n********************************************************');
         console.log('|                  Dados dos Produtos                  |');
         console.log('********************************************************', colors.reset);
+		console.log(`Identificação: ${this.id}`)
         console.log(`Produto: ${this.nome}`);
         console.log(`Animal: ${this.animal}`);
         console.log(`Preço: ${formatarMoeda(this.preco)}`);

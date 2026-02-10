@@ -2,25 +2,31 @@ import { Produto } from "./Produto";
 
 export class Medicamento extends Produto {
 
-    private _precisaReceita: boolean;
+    private _tipo: string;
 
+    constructor(
+        id: number,
+        nome: string,
+        preco: number,
+        animal: string,
+        categoria: number,
+        tipo: string
+    ) {
+        super(id, nome, preco, animal, categoria);
+        this._tipo = tipo;
+    }
 
-	constructor(id: number, nome: string, preco: number, animal: string, categoria: number, _precisaReceita: boolean) {
-		super(id, nome, preco, animal, categoria);
-		this._precisaReceita = _precisaReceita;
+	public get tipo(): string {
+		return this._tipo;
 	}
 
-	public get precisaReceita(): boolean {
-		return this._precisaReceita;
+	public set tipo(value: string) {
+		this._tipo = value;
 	}
 
-	public set precisaReceita(value: boolean) {
-		this._precisaReceita = value;
-	}
 
     public visualizar(): void {
         super.visualizar();
-        console.log(`Precisa de Receita: ${this._precisaReceita}`);
+        console.log(`Precisa de Receita: ${this._tipo}`);
     }
-
 }
